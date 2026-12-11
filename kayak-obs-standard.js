@@ -190,6 +190,7 @@ function connect() {
       }
     } else if (msg.op === 5) {                // Event
       if (d.eventType === 'SceneTransitionVideoEnded' || d.eventType === 'SceneTransitionEnded') {
+        if (process.env.KAYAK_OBS_DEBUG === '1') log(`[OBS-EV] ${d.eventType}`);
         if (hooks.onObsMix) hooks.onObsMix(d.eventType);
         if (st.pendingPreview) { const p = st.pendingPreview; st.pendingPreview = null;
           setTimeout(() => request('SetCurrentPreviewScene', { sceneName: p }), 50); }
@@ -197,6 +198,7 @@ function connect() {
         const m = d.eventData.eventData && d.eventData.eventData.message;
         if (m !== undefined) { log(`[ASS] Meldung von OBS: ${m}`); if (hooks.onAssMessage) hooks.onAssMessage(String(m)); }
       } else if (d.eventType === 'CurrentProgramSceneChanged' || d.eventType === 'CurrentPreviewSceneChanged') {
+        if (process.env.KAYAK_OBS_DEBUG === '1') log(`[OBS-EV] ${d.eventType}: "${(d.eventData && d.eventData.sceneName) || '?'}"`);
         if (hooks.onObsMix) hooks.onObsMix(d.eventType);
       } else if (d.eventType === 'SceneListChanged') {
         log('[OBS] Szenenliste geaendert – neu einlesen'); setup();

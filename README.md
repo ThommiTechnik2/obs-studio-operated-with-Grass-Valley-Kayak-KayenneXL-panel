@@ -110,7 +110,7 @@ Once this data exists, the mainframe is no longer needed.
 
 | File | Purpose |
 |---|---|
-| `kayak-softframe-v6a.js` | The soft-frame (handshake, file serving, mixer state, tally, panel buttons, display values, Save/Load) |
+| `kayak-softframe-v6c.js` | The soft-frame (handshake, file serving, mixer state, tally, panel buttons, display values, Save/Load) |
 | `kayak-labels.js` | Button labels output (test page, JSON, events, UDP); optional `kayak-labels.json` with short names |
 | `kayak-obs-standard.js` | Standard OBS link (obs-websocket v5, Downstream Keyer, Advanced Scene Switcher, Source Switcher, joystick, wipes, black) |
 | `kayak-obs-NAME.js` | Your own variant (optional), selected with `KAYAK_OBS_MODULE=NAME` |
@@ -124,12 +124,12 @@ Windows (PowerShell):
 cd "path\to\soft-frame"
 $env:KAYAK_OBS_URL  = "ws://192.168.5.100:4455"   # OBS computer (same computer: ws://127.0.0.1:4455)
 $env:KAYAK_OBS_PASS = "your-password"              # only if authentication is enabled in OBS
-node .\kayak-softframe-v6a.js
+node .\kayak-softframe-v6c.js
 ```
 macOS / Linux:
 ```bash
 cd "path/to/soft-frame"
-KAYAK_OBS_URL=ws://127.0.0.1:4455 node kayak-softframe-v6a.js
+KAYAK_OBS_URL=ws://127.0.0.1:4455 node kayak-softframe-v6c.js
 ```
 
 Then (re)start the panel. The log shows the handshake, the scene mapping (button 1–30 → OBS scene)
@@ -164,7 +164,8 @@ and the plugins that were found.
 | `KAYAK_GAIN_SIZE` / `_XY` / `_TWIST` / `_CROP` | `1` / `1` / `1` / `0.25` | Sensitivity of the knobs (factor on the panel's steps; the panel does the acceleration) |
 | `KAYAK_SAVELOAD` | on | `0` = no Save / Load support |
 | `KAYAK_KEYCLICK` / `KAYAK_BEEPER` | `off` / `keep` | Key click and beeper of the panel (`on` / `off` / `keep`) |
-| `KAYAK_OBS_FEEDBACK` | off | `1` = panel follows program/preview changes made in OBS (P/P only; echoes of the panel's own actions are ignored for 1.5 s, `KAYAK_OBS_FEEDBACK_GUARD`) |
+| `KAYAK_OBS_FEEDBACK` | on | `0` = off. Panel follows program/preview changes made in OBS, e.g. by automation (P/P only; echoes of the panel's own actions are ignored for 1.5 s, `KAYAK_OBS_FEEDBACK_GUARD`) |
+| `KAYAK_OBS_DEBUG` | off | `1` = log every program/preview event coming from OBS (`[OBS-EV]`) |
 | `KAYAK_LABELS_PORT` | `8088` | Port of the labels page / data, `0` = off (open `http://127.0.0.1:8088/`; local network only) |
 | `KAYAK_LABELS_COLS` / `_LINES` | `8` / `3` | Characters per line and lines per key |
 | `KAYAK_LABELS_UDP` | – | `host:port`: also send labels as JSON over UDP |
@@ -306,7 +307,7 @@ Sind diese Daten einmal vorhanden, wird der Mainframe nicht mehr gebraucht.
 
 | Datei | Zweck |
 |---|---|
-| `kayak-softframe-v6a.js` | Das Soft-Frame (Handshake, Dateiauslieferung, Mischer-Zustand, Tally, Panel-Tasten, Display-Werte, Save/Load) |
+| `kayak-softframe-v6c.js` | Das Soft-Frame (Handshake, Dateiauslieferung, Mischer-Zustand, Tally, Panel-Tasten, Display-Werte, Save/Load) |
 | `kayak-labels.js` | Ausgang für Tastenbeschriftung (Testseite, JSON, Events, UDP); optional `kayak-labels.json` mit Kurznamen |
 | `kayak-obs-standard.js` | Standard-OBS-Anbindung (obs-websocket v5, Downstream Keyer, Advanced Scene Switcher, Source Switcher, Joystick, Wipes, Black) |
 | `kayak-obs-NAME.js` | Eigene Variante (optional), Auswahl mit `KAYAK_OBS_MODULE=NAME` |
@@ -320,12 +321,12 @@ Windows (PowerShell):
 cd "Pfad\zum\Soft-Frame"
 $env:KAYAK_OBS_URL  = "ws://192.168.5.100:4455"   # OBS-Rechner (gleicher Rechner: ws://127.0.0.1:4455)
 $env:KAYAK_OBS_PASS = "dein-passwort"              # nur falls in OBS Authentifizierung aktiv ist
-node .\kayak-softframe-v6a.js
+node .\kayak-softframe-v6c.js
 ```
 macOS / Linux:
 ```bash
 cd "Pfad/zum/Soft-Frame"
-KAYAK_OBS_URL=ws://127.0.0.1:4455 node kayak-softframe-v6a.js
+KAYAK_OBS_URL=ws://127.0.0.1:4455 node kayak-softframe-v6c.js
 ```
 
 Danach das Panel (neu) starten. Das Log zeigt den Handshake, die Szenen-Zuordnung (Taste 1–30 →
@@ -360,7 +361,8 @@ OBS-Szene) und die gefundenen Plugins.
 | `KAYAK_GAIN_SIZE` / `_XY` / `_TWIST` / `_CROP` | `1` / `1` / `1` / `0.25` | Empfindlichkeit der Drehgeber (Faktor auf die Panel-Schritte; die Beschleunigung macht das Panel) |
 | `KAYAK_SAVELOAD` | an | `0` = kein Save / Load |
 | `KAYAK_KEYCLICK` / `KAYAK_BEEPER` | `off` / `keep` | Tastenklick und Beeper des Panels (`on` / `off` / `keep`) |
-| `KAYAK_OBS_FEEDBACK` | aus | `1` = Panel folgt Programm-/Vorschau-Wechseln, die in OBS gemacht werden (nur P/P; Echo eigener Panel-Aktionen wird 1,5 s ignoriert, `KAYAK_OBS_FEEDBACK_GUARD`) |
+| `KAYAK_OBS_FEEDBACK` | an | `0` = aus. Panel folgt Programm-/Vorschau-Wechseln, die in OBS gemacht werden, z. B. durch Automatisierung (nur P/P; Echo eigener Panel-Aktionen wird 1,5 s ignoriert, `KAYAK_OBS_FEEDBACK_GUARD`) |
+| `KAYAK_OBS_DEBUG` | aus | `1` = jedes Programm-/Vorschau-Ereignis von OBS ins Log schreiben (`[OBS-EV]`) |
 | `KAYAK_LABELS_PORT` | `8088` | Port der Beschriftungs-Seite / -Daten, `0` = aus (`http://127.0.0.1:8088/` öffnen; nur im lokalen Netz) |
 | `KAYAK_LABELS_COLS` / `_LINES` | `8` / `3` | Zeichen pro Zeile und Zeilen pro Taste |
 | `KAYAK_LABELS_UDP` | – | `host:port`: Beschriftung zusätzlich als JSON per UDP senden |
