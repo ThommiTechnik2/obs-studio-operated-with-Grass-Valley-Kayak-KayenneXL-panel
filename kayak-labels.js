@@ -166,6 +166,7 @@ const PAGE = '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta n
   '@media (prefers-color-scheme:light){:root{--bg:#e9eaec;--panel:#d5d7da;--line:#b9bcc1;--txt:#1b1c1e}}' +
   'html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
   'main{max-width:1100px;margin:0 auto;padding:16px}' +
+  '.logo{display:block;height:36px;width:auto;margin:0 0 10px}' +
   'h1{font-size:18px;margin:0 0 4px}p.sub{margin:0 0 14px;color:#8d9096;font-size:13px}' +
   '.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}' +
   'button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--txt);cursor:pointer;min-height:40px}' +
@@ -179,6 +180,7 @@ const PAGE = '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta n
   '.key .s{margin-top:auto;font:9px ui-monospace,Menlo,Consolas,monospace;color:var(--dim);white-space:pre;line-height:1.1}' +
   '.st{font-size:12px;color:#8d9096;margin-top:12px}' +
   '</style></head><body><main>' +
+  '<img class="logo" src="/branding/21broadcast-logo.svg" alt="21Broadcast">' +
   '<h1>Kayak Tasten-Displays (Test)</h1>' +
   '<p class="sub">So wuerden drei 5er-Displays ueber den Bus-Tasten aussehen. Die Namen kommen aus OBS und folgen der Ebene am Panel.</p>' +
   '<div class="bar" id="lv"></div>' +
@@ -218,6 +220,13 @@ function serve(req, res) {
   if (u.pathname === '/') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
     return res.end(PAGE);
+  }
+  if (u.pathname === '/branding/21broadcast-logo.svg') {
+    return fs.readFile(path.join(__dirname, 'branding', '21broadcast-logo.svg'), function (err, data) {
+      if (err) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'max-age=3600' });
+      res.end(data);
+    });
   }
   if (u.pathname === '/labels.json') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
